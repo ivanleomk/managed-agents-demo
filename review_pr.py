@@ -16,7 +16,7 @@ import uuid
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 BASE_AGENT = "antigravity-preview-09-2026"
-MODEL = os.environ.get("GEMINI_AGENT_MODEL", "gemini-4-carbon")
+MODEL = os.environ.get("GEMINI_AGENT_MODEL", "gemini-helium")
 GITHUB_MCP_URL = "https://api.githubcopilot.com/mcp/"
 
 SYSTEM_INSTRUCTION = """\

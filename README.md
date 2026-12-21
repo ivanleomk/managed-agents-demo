@@ -2,7 +2,7 @@
 
 A single-file, zero-dependency workshop version of [`google-gemini/gemini-managed-agents-workshop`](https://github.com/google-gemini/gemini-managed-agents-workshop):
 
-- [`review_pr.py`](review_pr.py) — Python 3 stdlib only (no `pip install`). Calls the Gemini Managed Agents `v1beta` REST API (`antigravity-preview-09-2026` + `gemini-4-carbon`).
+- [`review_pr.py`](review_pr.py) — Python 3 stdlib only (no `pip install`). Calls the Gemini Managed Agents `v1beta` REST API (`antigravity-preview-09-2026` + `gemini-helium`).
 - [`.github/workflows/pr-review.yml`](.github/workflows/pr-review.yml) — Runs automatically on `pull_request` (and manually via `workflow_dispatch`).
 
 ## What it demonstrates
@@ -28,7 +28,7 @@ python3 review_pr.py google/budoux 1609
 python3 review_pr.py owner/repo 42 --post
 ```
 
-Optional: set `GEMINI_AGENT_MODEL` (default: `gemini-4-carbon`, e.g. `gemini-3.8-flash`).
+Optional: set `GEMINI_AGENT_MODEL` (default: `gemini-helium`, e.g. `gemini-3.8-flash`).
 
 ## Run in GitHub Actions
 

@@ -38,7 +38,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_MCP_TOKEN: ${{ secrets.GITHUB_MCP_TOKEN }}
+          GITHUB_MCP_TOKEN: ${{ secrets.GH_MCP_TOKEN }}
           PR_REPO: ${{ inputs.repo || github.repository }}
           PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
           POST_COMMENT: ${{ github.event_name == 'pull_request' || inputs.post_comment }}

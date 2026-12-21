@@ -189,9 +189,10 @@ def main() -> None:
 
     api_key = _require_env("GEMINI_API_KEY")
     github_token = _require_env("GITHUB_TOKEN")
+    mcp_token = os.environ.get("GITHUB_MCP_TOKEN", "").strip() or github_token
 
     try:
-        review = review_pr(api_key, github_token, args.repo, args.pr_number)
+        review = review_pr(api_key, mcp_token, args.repo, args.pr_number)
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
         sys.exit(f"HTTP {exc.code}: {detail}")

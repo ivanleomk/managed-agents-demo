@@ -1,0 +1,48 @@
+name: Gemini PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Repository (owner/repo)"
+        required: true
+        default: "google/budoux"
+      pr_number:
+        description: "PR number (optional; defaults to latest open PR)"
+        required: false
+      post_comment:
+        description: "Post review as a PR comment"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: pr-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Skip fork PRs where repository secrets are unavailable
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Review PR with Gemini Managed Agents
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_PAT || secrets.GITHUB_TOKEN }}
+          PR_REPO: ${{ inputs.repo || github.repository }}
+          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+          POST_COMMENT: ${{ github.event_name == 'pull_request' || inputs.post_comment }}
+        run: |
+          args=("$PR_REPO")
+          [ -n "$PR_NUMBER" ] && args+=("$PR_NUMBER")
+          [ "$POST_COMMENT" = "true" ] && args+=("--post")
+          python3 review_pr.py "${args[@]}"
